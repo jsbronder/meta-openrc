@@ -74,6 +74,11 @@ jobs:
             sstate-openrc-${{ env.OE_BRANCH }}
             sstate-openrc-
             sstate-
+      - name: Restore Downloads Cache
+        uses: actions/cache/restore@v4
+        with:
+          path: build/downloads
+          key: downloads-openrc-${{ env.OE_BRANCH }}
       - name: Clone bitbake
         run: git clone -b ${{ env.BITBAKE_BRANCH }} https://github.com/openembedded/bitbake
       - name: Clone oe-core
@@ -119,6 +124,12 @@ jobs:
         with:
           path: build/sstate-cache
           key: sstate-openrc-${{ env.OE_BRANCH }}-${{ github.sha }}
+      - name: Save Downloads Cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: build/downloads
+          key: downloads-openrc-${{ env.OE_BRANCH }}
 
   yocto-check-layer:
     name: yocto-check-layer
