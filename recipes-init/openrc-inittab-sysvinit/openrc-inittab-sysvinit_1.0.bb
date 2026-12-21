@@ -6,10 +6,10 @@ SRC_URI = "file://inittab.in"
 S = "${UNPACKDIR}"
 RPROVIDES:${PN} = "${@oe.utils.conditional('VIRTUAL-RUNTIME_init_manager', 'sysvinit', 'virtual-openrc-inittab', '', d)}"
 
-INHIBIT_DEFAULT_DEPS = "1"
+INHIBIT_DEFAULT_DEPS = "True"
 
-do_configure[noexec] = "1"
-do_compile[noexec] = "1"
+do_configure[noexec] = "True"
+do_compile[noexec] = "True"
 
 USE_VT ?= "1"
 SYSVINIT_ENABLED_GETTYS ?= "1"
