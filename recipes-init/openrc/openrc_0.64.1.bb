@@ -12,6 +12,7 @@ SRC_URI = " \
 
 DEPENDS += "libcap"
 
+require conf/openrc-vars.conf
 inherit pkgconfig meson
 
 PACKAGECONFIG ??= "newnet ${@bb.utils.filter('DISTRO_FEATURES', 'audit pam selinux', d)}"
