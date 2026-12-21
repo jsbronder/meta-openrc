@@ -1,3 +1,5 @@
+require conf/openrc-vars.conf
+
 # Define additional services that should be enabled for given runlevels as a
 # list of whitespace-separated [runlevel]:[service].
 OPENRC_SERVICES ?= " \

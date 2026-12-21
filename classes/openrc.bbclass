@@ -1,3 +1,5 @@
+require conf/openrc-vars.conf
+
 # The list of packages that have openrc initd scripts added.  For each entry,
 # OPENRC_SERVICES:[package] lists the initd scripts in the package.  If undefined then
 # [package].initd is used.
