@@ -12,6 +12,7 @@ on:
       - walnascar
       - whinlatter
       - wrynose
+      - blacksail
   pull_request:
     branches:
       - master
@@ -23,6 +24,7 @@ on:
       - walnascar
       - whinlatter
       - wrynose
+      - blacksail
   schedule:
     - cron: 11 2 * * 0
 
