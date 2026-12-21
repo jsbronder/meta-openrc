@@ -42,6 +42,17 @@ jobs:
           else
             echo 'OE_BRANCH='${{ github.base_ref}} >> $GITHUB_ENV
           fi
+      - name: Set Bitbake Branch
+        run: |
+          if [ ${{ env.OE_BRANCH }} == "wrynose" ]; then
+            echo 'BITBAKE_BRANCH=2.18' >> $GITHUB_ENV
+          elif [ ${{ env.OE_BRANCH }} == "blacksail" ]; then
+            echo 'BITBAKE_BRANCH=2.20' >> $GITHUB_ENV
+          elif [ ${{ env.OE_BRANCH }} == "garburn" ]; then
+            echo 'BITBAKE_BRANCH=2.22' >> $GITHUB_ENV
+          else
+            echo 'BITBAKE_BRANCH=master' >> $GITHUB_ENV
+          fi
       - name: Configure Host
         run: |
           sudo apt-get install chrpath diffstat python3-websockets
@@ -60,7 +71,7 @@ jobs:
             sstate-openrc-
             sstate-
       - name: Clone bitbake
-        run: git clone -b ${{ env.OE_BRANCH }} https://github.com/openembedded/bitbake
+        run: git clone -b ${{ env.BITBAKE_BRANCH }} https://github.com/openembedded/bitbake
       - name: Clone oe-core
         run: git clone -b ${{ env.OE_BRANCH }} https://github.com/openembedded/openembedded-core
       - name: Clone meta-oe
@@ -118,6 +129,17 @@ jobs:
         if: ${{ github.event_name == 'pull_request' }}
         run: |
           echo 'OE_BRANCH='${{ github.base_ref}} >> $GITHUB_ENV
+      - name: Set Bitbake Branch
+        run: |
+          if [ ${{ env.OE_BRANCH }} == "wrynose" ]; then
+            echo 'BITBAKE_BRANCH=2.18' >> $GITHUB_ENV
+          elif [ ${{ env.OE_BRANCH }} == "blacksail" ]; then
+            echo 'BITBAKE_BRANCH=2.20' >> $GITHUB_ENV
+          elif [ ${{ env.OE_BRANCH }} == "garburn" ]; then
+            echo 'BITBAKE_BRANCH=2.22' >> $GITHUB_ENV
+          else
+            echo 'BITBAKE_BRANCH=master' >> $GITHUB_ENV
+          fi
       - name: Install required packages
         run: |
           sudo apt-get install chrpath diffstat python3-websockets
@@ -127,7 +149,7 @@ jobs:
         with:
           path: meta-openrc
       - name: Clone bitbake
-        run: git clone -b ${{ env.OE_BRANCH }} https://github.com/openembedded/bitbake
+        run: git clone -b ${{ env.BITBAKE_BRANCH }} https://github.com/openembedded/bitbake
       - name: Clone oe-core
         run: git clone -b ${{ env.OE_BRANCH }} https://github.com/openembedded/openembedded-core
       - name: Check layer
