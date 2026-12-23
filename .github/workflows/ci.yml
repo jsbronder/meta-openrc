@@ -11,6 +11,7 @@ on:
       - styhead
       - walnascar
       - whinlatter
+      - wrynose
   pull_request:
     branches:
       - master
@@ -21,6 +22,7 @@ on:
       - styhead
       - walnascar
       - whinlatter
+      - wrynose
   schedule:
     - cron: 11 2 * * 0
 
@@ -42,6 +44,17 @@ jobs:
           else
             echo 'OE_BRANCH='${{ github.base_ref}} >> $GITHUB_ENV
           fi
+      - name: Set Bitbake Branch
+        run: |
+          if [ ${{ env.OE_BRANCH }} == "wrynose" ]; then
+            echo 'BITBAKE_BRANCH=2.18' >> $GITHUB_ENV
+          elif [ ${{ env.OE_BRANCH }} == "blacksail" ]; then
+            echo 'BITBAKE_BRANCH=2.20' >> $GITHUB_ENV
+          elif [ ${{ env.OE_BRANCH }} == "garburn" ]; then
+            echo 'BITBAKE_BRANCH=2.22' >> $GITHUB_ENV
+          else
+            echo 'BITBAKE_BRANCH=master' >> $GITHUB_ENV
+          fi
       - name: Configure Host
         run: |
           sudo apt-get install chrpath diffstat python3-websockets
@@ -59,8 +72,13 @@ jobs:
             sstate-openrc-${{ env.OE_BRANCH }}
             sstate-openrc-
             sstate-
+      - name: Restore Downloads Cache
+        uses: actions/cache/restore@v4
+        with:
+          path: build/downloads
+          key: downloads-openrc-${{ env.OE_BRANCH }}
       - name: Clone bitbake
-        run: git clone -b ${{ env.OE_BRANCH }} https://github.com/openembedded/bitbake
+        run: git clone -b ${{ env.BITBAKE_BRANCH }} https://github.com/openembedded/bitbake
       - name: Clone oe-core
         run: git clone -b ${{ env.OE_BRANCH }} https://github.com/openembedded/openembedded-core
       - name: Clone meta-oe
@@ -89,6 +107,12 @@ jobs:
           bitbake openrc
           rm -rf tmp/
           bitbake openrc-image
+      - name: Save Downloads Cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: build/downloads
+          key: downloads-openrc-${{ env.OE_BRANCH }}
       - name: Prune Shared-State Cache and tmpdir
         if: always()
         run: |
@@ -118,6 +142,17 @@ jobs:
         if: ${{ github.event_name == 'pull_request' }}
         run: |
           echo 'OE_BRANCH='${{ github.base_ref}} >> $GITHUB_ENV
+      - name: Set Bitbake Branch
+        run: |
+          if [ ${{ env.OE_BRANCH }} == "wrynose" ]; then
+            echo 'BITBAKE_BRANCH=2.18' >> $GITHUB_ENV
+          elif [ ${{ env.OE_BRANCH }} == "blacksail" ]; then
+            echo 'BITBAKE_BRANCH=2.20' >> $GITHUB_ENV
+          elif [ ${{ env.OE_BRANCH }} == "garburn" ]; then
+            echo 'BITBAKE_BRANCH=2.22' >> $GITHUB_ENV
+          else
+            echo 'BITBAKE_BRANCH=master' >> $GITHUB_ENV
+          fi
       - name: Install required packages
         run: |
           sudo apt-get install chrpath diffstat python3-websockets
@@ -127,10 +162,10 @@ jobs:
         with:
           path: meta-openrc
       - name: Clone bitbake
-        run: git clone -b ${{ env.OE_BRANCH }} https://github.com/openembedded/bitbake
+        run: git clone -b ${{ env.BITBAKE_BRANCH }} https://github.com/openembedded/bitbake
       - name: Clone oe-core
         run: git clone -b ${{ env.OE_BRANCH }} https://github.com/openembedded/openembedded-core
       - name: Check layer
         run: |
           source openembedded-core/oe-init-build-env build
-          yocto-check-layer --without-software-layer-signature-check ../meta-openrc
+          yocto-check-layer ../meta-openrc
