@@ -1,4 +1,4 @@
-FILESEXTRAPATHS:prepend := "${THISDIR}/${PN}:"
+FILESEXTRAPATHS:prepend := "${THISDIR}/nginx:"
 
 SRC_URI += "file://nginx.initd file://nginx.confd"
 

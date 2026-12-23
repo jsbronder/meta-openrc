@@ -12,6 +12,7 @@ SRC_URI = " \
 
 DEPENDS += "libcap"
 
+require conf/openrc-vars.conf
 inherit pkgconfig meson
 
 PACKAGECONFIG ??= "newnet ${@bb.utils.filter('DISTRO_FEATURES', 'audit pam selinux', d)}"
@@ -108,7 +109,7 @@ RCONFLICTS:${PN} = " \
     modutils-initscripts \
 "
 RCONFLICTS:${PN}-init = " \
-    ${@oe.utils.str_filter_out(d.expand('${PN}-init'), d.getVar('VIRTUAL-RUNTIME_init_manager'))} \
+    ${@oe.utils.conditional('VIRTUAL-RUNTIME_init_manager', d.expand('${PN}-init'), '', d.getVar('VIRTUAL-RUNTIME_init_manager'), d)} \
 "
 
 RPROVIDES:${PN}-init = " \

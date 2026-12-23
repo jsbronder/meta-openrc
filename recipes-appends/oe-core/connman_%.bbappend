@@ -1,10 +1,1 @@
-FILESEXTRAPATHS:prepend := "${THISDIR}/${PN}:"
-
-SRC_URI += "file://connman.initd file://connman.confd"
-
-inherit openrc
-
-do_install:append() {
-    openrc_install_initd ${UNPACKDIR}/connman.initd
-    openrc_install_confd ${UNPACKDIR}/connman.confd
-}
+require ${@bb.utils.contains('DISTRO_FEATURES', 'openrc', 'connman-openrc.inc', '', d)}

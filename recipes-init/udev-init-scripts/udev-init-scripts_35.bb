@@ -8,7 +8,7 @@ SRC_URI[sha256sum] = "51eef30ef99f7f184aa403d190c105c5565e48c1c2d35b1b9f9f052c09
 
 S = "${UNPACKDIR}/udev-gentoo-scripts-${PV}"
 
-do_configure[noexec] = "1"
+do_configure[noexec] = "True"
 
 do_install() {
     oe_runmake DESTDIR=${D} install
