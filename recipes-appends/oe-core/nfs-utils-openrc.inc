@@ -22,7 +22,7 @@ SRC_URI[rpc.pipefs.sha256sum] = "04102bff9b13d2e7c4e30603e7c98fe412d5f6c907a37dc
 SRC_URI[rpc.statd.sha256sum] = "6f3d93442db0c17436547a16155e0d61dd5cd17f49fd3a642a9a5de833411d51"
 SRC_URI[rpc.svcgssd.sha256sum] = "272905335a7c82034c6bac007bd4477aae21d8ce49e82355c48301db771ba77e"
 
-LICENSE += "AND GPL-2.0-only"
+LICENSE += "& GPL-2.0-only"
 
 inherit openrc
 
