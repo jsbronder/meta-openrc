@@ -103,6 +103,10 @@ RDEPENDS:${PN} = " \
     util-linux-umount \
 "
 
+RPROVIDES:${PN} += " \
+    ${@bb.utils.contains('DISTRO_FEATURES', 'usrmerge', '/sbin/openrc-run', '', d)} \
+"
+
 RCONFLICTS:${PN} = " \
     init-ifupdown \
     modutils-initscripts \
