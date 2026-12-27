@@ -69,7 +69,7 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: build/sstate-cache
-          key: sstate-openrc-${{ env.OE_BRANCH }}-${{ github.sha }}
+          key: sstate-openrc-${{ env.OE_BRANCH }}
           restore-keys: |
             sstate-openrc-${{ env.OE_BRANCH }}
             sstate-openrc-
@@ -129,7 +129,7 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: build/sstate-cache
-          key: sstate-openrc-${{ env.OE_BRANCH }}-${{ github.sha }}
+          key: sstate-openrc-${{ env.OE_BRANCH }}
 
   yocto-check-layer:
     name: yocto-check-layer
