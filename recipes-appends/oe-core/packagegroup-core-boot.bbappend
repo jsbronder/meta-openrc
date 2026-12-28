@@ -1,1 +1,1 @@
-RDEPENDS:${PN}:remove = "${@bb.utils.contains('DISTRO_FEATURES', 'openrc', 'modutils-initscripts init-ifupdown', '', d)}"
+require ${@bb.utils.contains('DISTRO_FEATURES', 'openrc', 'packagegroup-core-boot-openrc.inc', '', d)}
